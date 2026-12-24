@@ -459,7 +459,7 @@ button { cursor: pointer; }
   border: 1px solid var(--line);
   padding: 20px;
 }
-.case-grid article span {
+.case-number {
   display: grid;
   width: 34px;
   height: 34px;
@@ -480,44 +480,44 @@ button { cursor: pointer; }
   text-transform: uppercase;
 }
 .source-link {
-  display: grid;
-  grid-template-columns: minmax(100px, 36%) 1fr;
-  align-items: stretch;
-  gap: 12px;
+  display: block;
   margin-top: 10px;
+  border-top: 1px solid var(--line);
+  padding: 12px 0 2px;
   color: var(--ink);
   text-decoration: none;
 }
-.source-thumbnail {
-  display: flex;
-  min-height: 92px;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 6px;
-  padding: 10px;
-  background: var(--navy);
-  color: white;
+.source-link:hover b { text-decoration: underline; }
+.source-link b {
   font-family: Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1.4;
 }
-.source-thumbnail b { font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
-.source-thumbnail strong { font-family: Georgia, serif; font-size: 13px; line-height: 1.2; }
-.source-link-copy {
+.source-link > span {
+  display: block;
+  margin-top: 4px;
+  color: #405270;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.case-videos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.video-caption {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 5px;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin: 8px 0;
   font-family: Arial, sans-serif;
   font-size: 12px;
 }
-.source-link-copy b { font-size: 13px; }
-.source-link-copy span { color: #405270; line-height: 1.4; }
-.drive-thumbnail {
-  display: block;
-  width: 100%;
-  min-height: 92px;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  background: var(--navy);
+.video-caption a {
+  color: var(--muted);
+  font-size: 11px;
 }
 
 .questions {
@@ -639,6 +639,7 @@ footer div p { max-width: 620px; color: #dfe7f8; }
   .portrait { max-width: 620px; }
   .index-grid { grid-template-columns: repeat(2, 1fr); }
   .theory-grid, .topic-grid, .case-grid { grid-template-columns: repeat(2, 1fr); }
+  .case-videos { grid-template-columns: 1fr; }
   .quiz { grid-template-columns: 1fr; }
   .quiz .primary-button, .quiz-result { grid-column: 1; }
   .references-grid { grid-template-columns: 1fr; }
@@ -650,6 +651,7 @@ footer div p { max-width: 620px; color: #dfe7f8; }
   .hero h1 { font-size: 54px; }
   .index-grid, .content-grid, .feature-grid, .balance-grid,
   .reflection-grid, .theory-grid, .topic-grid, .case-grid, .media-grid { grid-template-columns: 1fr; }
+  .case-videos { grid-template-columns: 1fr; }
   .page-heading { grid-template-columns: 52px 1fr; gap: 12px; }
   .page-number { font-size: 34px; }
   .page-heading h2 { font-size: 38px; }
